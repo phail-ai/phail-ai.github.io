@@ -92,6 +92,25 @@
     }
     .pill-outline:hover { background: #f9fafb; }
   </style>
+
+  <!-- Plausible Analytics (phail.ai property, tagged under /github/ + site=phail-ai.github.io) -->
+  <script async src="https://plausible.io/js/pa-lTh-0RDIO1g2i9NwxjLkY.js"></script>
+  <script>
+    window.plausible = window.plausible || function () { (plausible.q = plausible.q || []).push(arguments); };
+    plausible.init = plausible.init || function (i) { plausible.o = i || {}; };
+    plausible.init({
+      customProperties: { site: "phail-ai.github.io" },
+      transformRequest: function (payload) {
+        try {
+          var u = new URL(payload.u);
+          var cleanPath = u.pathname.replace(/\/index\.html$/, "/").replace(/\/+$/, "");
+          u.pathname = "/github" + (cleanPath || "/");
+          payload.u = u.toString();
+        } catch (_) {}
+        return payload;
+      }
+    });
+  </script>
 </head>
 <body>
   <main class="wrap">
